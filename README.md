@@ -1,0 +1,82 @@
+# 📖 Diário Espiritual - PWA
+
+Um aplicativo web progressivo (PWA) simples e bonito para acompanhar a caminhada com Deus.
+
+## ✨ Funcionalidades
+
+| Aba | Descrição |
+|-----|-----------|
+| **📖 Bíblia** | Leitura offline dos principais livros (Salmos, João, Romanos, Filipenses, Provérbios, Mateus, Isaías, etc.) |
+| **📝 Diário** | Anotações com título, texto, versículo e data. Salvamento local (IndexedDB/localStorage) |
+| **💚 Mensagens** | Mensagem diária de encorajamento + 10 versículos para o caminho |
+
+## 🚀 Como usar
+
+### 1. Gerar os ícones
+Abra `icons.html` no navegador → clique em "Gerar Ícones" → baixe `icon-192.png` e `icon-512.png` para a pasta do projeto.
+
+### 2. Testar localmente
+```bash
+# Python 3
+python -m http.server 8000
+
+# ou Node.js
+npx serve .
+
+# ou PHP
+php -S localhost:8000
+```
+Acesse `http://localhost:8000`
+
+### 3. Instalar no celular
+- Abra no Chrome/Edge (Android) ou Safari (iOS)
+- Menu → "Instalar app" / "Adicionar à tela de início"
+- Funciona 100% offline após primeira visita
+
+## 📁 Estrutura
+```
+├── index.html      # App principal
+├── styles.css      # Estilos (tema claro/escuro)
+├── app.js          # Lógica completa
+├── manifest.json   # Config PWA
+├── sw.js           # Service Worker (offline)
+├── icons.html      # Gerador de ícones
+└── README.md       # Este arquivo
+```
+
+## 🎨 Personalização
+
+### Adicionar mais versículos offline
+Edite `app.js` → objeto `VERSICULOS_MEMORIA`:
+```javascript
+"Sl-1": [
+  "Bem-aventurado o homem que não anda...",
+  "Antes, o seu prazer está na lei do Senhor..."
+]
+```
+Formato: `"Livro-Capítulo": [versículo1, versículo2, ...]`
+
+### Adicionar mensagens de apoio
+Edite array `MENSAGENS_APOIO` em `app.js`.
+
+### Cores/Tema
+Edite variáveis CSS em `styles.css` (`:root` e `[data-theme="dark"]`).
+
+## 📱 Recursos PWA
+- ✅ Funciona offline (Service Worker)
+- ✅ Instalável (manifesto + ícones)
+- ✅ Tema escuro/claro (salva preferência)
+- ✅ Responsivo (mobile-first)
+- ✅ Dados locais (localStorage)
+
+## 🔧 Tecnologias
+- HTML5, CSS3, Vanilla JS (ES6+)
+- Sem dependências, sem build, sem frameworks
+- localStorage para diário
+- Cache-first strategy para assets
+
+## 💝 Para seu amigo secreto
+> *"Entrega o teu caminho ao Senhor; confia nele, e o mais ele fará."*
+> — **Salmo 37:5**
+
+Feito com carinho para edificar a fé. 🙏

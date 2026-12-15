@@ -1,0 +1,13 @@
+# Pasta de dados da Bíblia (muito grande para repo)
+data/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Node (se usar depois)
+node_modules/
+
+# ZIPs
+*.zip
+test_zip/

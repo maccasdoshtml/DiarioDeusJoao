@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerar Ícones PWA</title>
+  <style>
+    body { font-family: system-ui; padding: 20px; max-width: 600px; margin: 0 auto; }
+    .icon-preview { border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin: 20px 0; background: #1a3c2e; color: white; display: inline-block; }
+    canvas { border: 1px solid #ccc; border-radius: 8px; background: white; }
+    button { padding: 10px 20px; background: #1a3c2e; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; margin: 5px; }
+    button:hover { background: #2d5a3e; }
+    .downloads { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    a.btn { padding: 10px 20px; background: #27ae60; color: white; text-decoration: none; border-radius: 8px; display: inline-block; }
+  </style>
+</head>
+<body>
+  <h1>🎨 Gerar Ícones PWA</h1>
+  <p>Clique no botão para gerar os ícones (192x192 e 512x512) e baixá-los.</p>
+
+  <div class="icon-preview" id="preview192">
+    <canvas id="canvas192" width="192" height="192"></canvas>
+  </div>
+
+  <div class="icon-preview" id="preview512">
+    <canvas id="canvas512" width="512" height="512"></canvas>
+  </div>
+
+  <button onclick="gerarIcones()">Gerar Ícones</button>
+  <button onclick="baixarTodos()">Baixar Ambos</button>
+
+  <div class="downloads" id="downloads" style="display:none;"></div>
+
+  <script>
+    function desenharIcone(ctx, size) {
+      const cx = size / 2, cy = size / 2;
+      const r = size * 0.4;
+
+      // Fundo gradiente
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#1a3c2e');
+      grad.addColorStop(1, '#2d5a3e');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, size * 0.2);
+      ctx.fill();
+
+      // Livro bíblia
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      const bookW = size * 0.5, bookH = size * 0.6;
+      const bookX = cx - bookW/2, bookY = cy - bookH/2 + size*0.02;
+      ctx.beginPath();
+      ctx.roundRect(bookX, bookY, bookW, bookH, size*0.03);
+      ctx.fill();
+
+      // Páginas
+      ctx.fillStyle = '#1a3c2e';
+      ctx.font = `bold ${size*0.08}px Georgia, serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('📖', cx, cy + size*0.02);
+
+      // Cruz pequena
+      ctx.strokeStyle = '#c9a84c';
+      ctx.lineWidth = size * 0.015;
+      ctx.lineCap = 'round';
+      const crossSize = size * 0.08;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - crossSize);
+      ctx.lineTo(cx, cy + crossSize);
+      ctx.moveTo(cx - crossSize, cy);
+      ctx.lineTo(cx + crossSize, cy);
+      ctx.stroke();
+
+      // Brilho
+      const shine = ctx.createLinearGradient(0, 0, size, 0);
+      shine.addColorStop(0, 'rgba(255,255,255,0)');
+      shine.addColorStop(0.5, 'rgba(255,255,255,0.1)');
+      shine.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = shine;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, size * 0.2);
+      ctx.fill();
+    }
+
+    function gerarIcones() {
+      const c192 = document.getElementById('canvas192');
+      const c512 = document.getElementById('canvas512');
+      desenharIcone(c192.getContext('2d'), 192);
+      desenharIcone(c512.getContext('2d'), 512);
+
+      document.getElementById('downloads').innerHTML = `
+        <a class="btn" href="${c192.toDataURL('image/png')}" download="icon-192.png">⬇️ icon-192.png</a>
+        <a class="btn" href="${c512.toDataURL('image/png')}" download="icon-512.png">⬇️ icon-512.png</a>
+      `;
+      document.getElementById('downloads').style.display = 'flex';
+    }
+
+    function baixarTodos() {
+      const c192 = document.getElementById('canvas192');
+      const c512 = document.getElementById('canvas512');
+      const a192 = document.createElement('a');
+      a192.href = c192.toDataURL('image/png');
+      a192.download = 'icon-192.png';
+      a192.click();
+      const a512 = document.createElement('a');
+      a512.href = c512.toDataURL('image/png');
+      a512.download = 'icon-512.png';
+      a512.click();
+    }
+
+    // Auto-gerar ao carregar
+    gerarIcones();
+  </script>
+</body>
+</html>

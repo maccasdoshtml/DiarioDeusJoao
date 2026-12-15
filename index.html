@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a3c2e">
+  <meta name="description" content="Diário Espiritual - Bíblia, Anotações e Mensagens de Fé">
+  <title>Diário Espiritual</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Diário Espiritual">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <h1>Diário Espiritual</h1>
+      <button class="btn-theme" id="btnTheme" aria-label="Alternar tema">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Navegação por abas -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="biblia" aria-selected="true">📖 Bíblia</button>
+      <button class="tab" role="tab" data-tab="diario" aria-selected="false">📝 Diário</button>
+      <button class="tab" role="tab" data-tab="mensagens" aria-selected="false">💚 Mensagens</button>
+    </nav>
+
+    <!-- Conteúdo das abas -->
+    <main class="main">
+      <!-- ABA BÍBLIA -->
+      <section class="tab-panel active" id="tab-biblia" role="tabpanel">
+        <div class="bible-controls">
+          <select id="selectLivro" aria-label="Escolher livro">
+            <option value="">Selecione um livro</option>
+          </select>
+          <select id="selectCapitulo" aria-label="Escolher capítulo" disabled>
+            <option value="">Capítulo</option>
+          </select>
+        </div>
+        <div class="versiculos" id="versiculos" role="feed" aria-label="Versículos bíblicos">
+          <p class="placeholder">Escolha um livro e capítulo acima para ler a Palavra</p>
+        </div>
+        <div class="bible-nav">
+          <button id="btnPrevCap" disabled>← Anterior</button>
+          <button id="btnNextCap" disabled>Próximo →</button>
+        </div>
+      </section>
+
+      <!-- ABA DIÁRIO -->
+      <section class="tab-panel" id="tab-diario" role="tabpanel">
+        <button class="btn-nova" id="btnNovaEntrada">+ Nova Entrada</button>
+        <div class="entradas" id="listaEntradas"></div>
+        <div class="empty-state" id="diarioVazio">
+          <p>📖 Nenhuma anotação ainda</p>
+          <p class="small">Toque em "Nova Entrada" para começar</p>
+        </div>
+      </section>
+
+      <!-- ABA MENSAGENS -->
+      <section class="tab-panel" id="tab-mensagens" role="tabpanel">
+        <div class="mensagem-dia" id="mensagemDia">
+          <div class="mensagem-card">
+            <p class="mensagem-texto" id="textoMensagem"></p>
+            <p class="mensagem-ref" id="refMensagem"></p>
+          </div>
+          <button class="btn-nova" id="btnNovaMensagem">🔄 Outra mensagem</button>
+        </div>
+        <div class="versiculos-especiais">
+          <h3>Versículos para o caminho</h3>
+          <div id="versiculosCaminho"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Nova Entrada -->
+  <dialog id="modalEntrada" class="modal">
+    <form method="dialog" class="modal-content">
+      <header>
+        <h2>Nova Entrada</h2>
+        <button type="button" class="btn-close" id="btnFecharModal">✕</button>
+      </header>
+      <div class="form-group">
+        <label>Título</label>
+        <input type="text" id="inputTitulo" placeholder="Ex: Gratidão do dia, Oração, Reflexão..." required>
+      </div>
+      <div class="form-group">
+        <label>Texto</label>
+        <textarea id="inputTexto" rows="6" placeholder="Escreva seu pensamento, oração, gratidão..." required></textarea>
+      </div>
+      <div class="form-group">
+        <label>Versículo (opcional)</label>
+        <input type="text" id="inputVersiculo" placeholder="Ex: Salmo 23:1">
+      </div>
+      <footer>
+        <button type="button" class="btn-cancel" id="btnCancelar">Cancelar</button>
+        <button type="submit" class="btn-save">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Modal Ver Entrada -->
+  <dialog id="modalVer" class="modal">
+    <div class="modal-content">
+      <header>
+        <h2 id="verTitulo"></h2>
+        <button type="button" class="btn-close" id="btnFecharVer">✕</button>
+      </header>
+      <p class="ver-data" id="verData"></p>
+      <p class="ver-versiculo" id="verVersiculo"></p>
+      <div class="ver-texto" id="verTexto"></div>
+      <footer>
+        <button type="button" class btn-danger" id="btnExcluir">🗑️ Excluir</button>
+        <button type="button" class="btn-close" id="btnFecharVerFooter">Fechar</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+  <script>
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
