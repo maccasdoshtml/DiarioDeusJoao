@@ -10,10 +10,14 @@ Um aplicativo web progressivo (PWA) simples e bonito para acompanhar a caminhada
 | **📝 Diário** | Anotações com título, texto, versículo e data. Salvamento local (IndexedDB/localStorage) |
 | **💚 Mensagens** | Mensagem diária de encorajamento + 10 versículos para o caminho |
 
+## 🌐 Site publicado
+
+**https://maccasdoshtml.github.io/DiarioDeusJoao/**
+
 ## 🚀 Como usar
 
-### 1. Gerar os ícones
-Abra `icons.html` no navegador → clique em "Gerar Ícones" → baixe `icon-192.png` e `icon-512.png` para a pasta do projeto.
+### 1. Ícones
+Os ícones `icon-192.png` e `icon-512.png` já estão na pasta (gerados a partir de `icons.html`).
 
 ### 2. Testar localmente
 ```bash
@@ -40,6 +44,8 @@ Acesse `http://localhost:8000`
 ├── app.js          # Lógica completa
 ├── manifest.json   # Config PWA
 ├── sw.js           # Service Worker (offline)
+├── icon-192.png    # Ícone PWA 192x192
+├── icon-512.png    # Ícone PWA 512x512
 ├── icons.html      # Gerador de ícones
 └── README.md       # Este arquivo
 ```
