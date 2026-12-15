@@ -6,9 +6,9 @@ Um aplicativo web progressivo (PWA) simples e bonito para acompanhar a caminhada
 
 | Aba | Descrição |
 |-----|-----------|
-| **📖 Bíblia** | Leitura offline dos principais livros (Salmos, João, Romanos, Filipenses, Provérbios, Mateus, Isaías, etc.) |
-| **📝 Diário** | Anotações com título, texto, versículo e data. Salvamento local (IndexedDB/localStorage) |
-| **💚 Mensagens** | Mensagem diária de encorajamento + 10 versículos para o caminho |
+| **📖 Bíblia** | Os 66 livros — capítulos ACF offline (`data/bible/acf/`) e qualquer capítulo online via API HelloAO (Bíblia Portuguesa Mundial) |
+| **📝 Diário** | Anotações com título, texto, versículo e data, com editar/excluir. Salvamento local (localStorage) |
+| **💚 Mensagens** | Mensagem diária de encorajamento (com botão de outra mensagem) + 10 versículos para o caminho |
 
 ## 🌐 Site publicado
 
@@ -47,6 +47,7 @@ Acesse `http://localhost:8000`
 ├── icon-192.png    # Ícone PWA 192x192
 ├── icon-512.png    # Ícone PWA 512x512
 ├── icons.html      # Gerador de ícones
+├── data/bible/acf/ # Capítulos Almeida (ACF) offline: [abrev]/[capitulo].json
 └── README.md       # Este arquivo
 ```
 
@@ -78,8 +79,9 @@ Edite variáveis CSS em `styles.css` (`:root` e `[data-theme="dark"]`).
 ## 🔧 Tecnologias
 - HTML5, CSS3, Vanilla JS (ES6+)
 - Sem dependências, sem build, sem frameworks
-- localStorage para diário
-- Cache-first strategy para assets
+- localStorage para diário e preferência de tema (claro/escuro, respeita o sistema)
+- Cache-first / stale-while-revalidate para assets, capítulos locais e API
+- API bíblica: HelloAO `por_bsl` (Bíblia Portuguesa Mundial, domínio público)
 
 ## 💝 Para seu amigo secreto
 > *"Entrega o teu caminho ao Senhor; confia nele, e o mais ele fará."*

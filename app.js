@@ -1,37 +1,73 @@
-/* ===== DADOS DA BÍBLIA (ALMEIDA - RESUMIDO PARA OFFLINE) ===== */
+/* ===== DADOS DA BÍBLIA (66 LIVROS) =====
+   abrev: chave usada em VERSICULOS_MEMORIA e nas pastas data/bible/acf/
+   usfm: código usado pela API pública HelloAO (por_bsl) como fallback online */
 const BIBLIA = {
-  "Gênesis": { abrev: "Gn", caps: 50 },
-  "Êxodo": { abrev: "Ex", caps: 40 },
-  "Salmos": { abrev: "Sl", caps: 150 },
-  "Provérbios": { abrev: "Pv", caps: 31 },
-  "Isaías": { abrev: "Is", caps: 66 },
-  "Mateus": { abrev: "Mt", caps: 28 },
-  "Marcos": { abrev: "Mc", caps: 16 },
-  "Lucas": { abrev: "Lc", caps: 24 },
-  "João": { abrev: "Jo", caps: 21 },
-  "Atos": { abrev: "At", caps: 28 },
-  "Romanos": { abrev: "Rm", caps: 16 },
-  "1 Coríntios": { abrev: "1Co", caps: 16 },
-  "2 Coríntios": { abrev: "2Co", caps: 13 },
-  "Gálatas": { abrev: "Gl", caps: 6 },
-  "Efésios": { abrev: "Ef", caps: 6 },
-  "Filipenses": { abrev: "Fp", caps: 4 },
-  "Colossenses": { abrev: "Cl", caps: 4 },
-  "1 Tessalonicenses": { abrev: "1Ts", caps: 5 },
-  "2 Tessalonicenses": { abrev: "2Ts", caps: 3 },
-  "1 Timóteo": { abrev: "1Tm", caps: 6 },
-  "2 Timóteo": { abrev: "2Tm", caps: 4 },
-  "Tito": { abrev: "Tt", caps: 3 },
-  "Filemom": { abrev: "Fm", caps: 1 },
-  "Hebreus": { abrev: "Hb", caps: 13 },
-  "Tiago": { abrev: "Tg", caps: 5 },
-  "1 Pedro": { abrev: "1Pe", caps: 5 },
-  "2 Pedro": { abrev: "2Pe", caps: 3 },
-  "1 João": { abrev: "1Jo", caps: 5 },
-  "2 João": { abrev: "2Jo", caps: 1 },
-  "3 João": { abrev: "3Jo", caps: 1 },
-  "Judas": { abrev: "Jd", caps: 1 },
-  "Apocalipse": { abrev: "Ap", caps: 22 }
+  "Gênesis": { abrev: "Gn", usfm: "GEN", caps: 50 },
+  "Êxodo": { abrev: "Ex", usfm: "EXO", caps: 40 },
+  "Levítico": { abrev: "Lv", usfm: "LEV", caps: 27 },
+  "Números": { abrev: "Nm", usfm: "NUM", caps: 36 },
+  "Deuteronômio": { abrev: "Dt", usfm: "DEU", caps: 34 },
+  "Josué": { abrev: "Jos", usfm: "JOS", caps: 24 },
+  "Juízes": { abrev: "Jz", usfm: "JDG", caps: 21 },
+  "Rute": { abrev: "Rt", usfm: "RUT", caps: 4 },
+  "1 Samuel": { abrev: "1Sm", usfm: "1SA", caps: 31 },
+  "2 Samuel": { abrev: "2Sm", usfm: "2SA", caps: 24 },
+  "1 Reis": { abrev: "1Rs", usfm: "1KI", caps: 22 },
+  "2 Reis": { abrev: "2Rs", usfm: "2KI", caps: 25 },
+  "1 Crônicas": { abrev: "1Cr", usfm: "1CH", caps: 29 },
+  "2 Crônicas": { abrev: "2Cr", usfm: "2CH", caps: 36 },
+  "Esdras": { abrev: "Ed", usfm: "EZR", caps: 10 },
+  "Neemias": { abrev: "Ne", usfm: "NEH", caps: 13 },
+  "Ester": { abrev: "Est", usfm: "EST", caps: 10 },
+  "Jó": { abrev: "Jó", usfm: "JOB", caps: 42 },
+  "Salmos": { abrev: "Sl", usfm: "PSA", caps: 150 },
+  "Provérbios": { abrev: "Pv", usfm: "PRO", caps: 31 },
+  "Eclesiastes": { abrev: "Ecl", usfm: "ECC", caps: 12 },
+  "Cantares de Salomão": { abrev: "Ct", usfm: "SNG", caps: 8 },
+  "Isaías": { abrev: "Is", usfm: "ISA", caps: 66 },
+  "Jeremias": { abrev: "Jr", usfm: "JER", caps: 52 },
+  "Lamentações": { abrev: "Lm", usfm: "LAM", caps: 5 },
+  "Ezequiel": { abrev: "Ez", usfm: "EZK", caps: 48 },
+  "Daniel": { abrev: "Dn", usfm: "DAN", caps: 12 },
+  "Oseias": { abrev: "Os", usfm: "HOS", caps: 14 },
+  "Joel": { abrev: "Jl", usfm: "JOL", caps: 3 },
+  "Amós": { abrev: "Am", usfm: "AMO", caps: 9 },
+  "Obadias": { abrev: "Oba", usfm: "OBA", caps: 1 },
+  "Jonas": { abrev: "Jn", usfm: "JON", caps: 4 },
+  "Miqueias": { abrev: "Mq", usfm: "MIC", caps: 7 },
+  "Naum": { abrev: "Na", usfm: "NAM", caps: 3 },
+  "Habacuque": { abrev: "Hc", usfm: "HAB", caps: 3 },
+  "Sofonias": { abrev: "Sof", usfm: "ZEP", caps: 3 },
+  "Ageu": { abrev: "Ag", usfm: "HAG", caps: 2 },
+  "Zacarias": { abrev: "Zac", usfm: "ZEC", caps: 14 },
+  "Malaquias": { abrev: "Ml", usfm: "MAL", caps: 4 },
+  "Mateus": { abrev: "Mt", usfm: "MAT", caps: 28 },
+  "Marcos": { abrev: "Mc", usfm: "MRK", caps: 16 },
+  "Lucas": { abrev: "Lc", usfm: "LUK", caps: 24 },
+  "João": { abrev: "Jo", usfm: "JHN", caps: 21 },
+  "Atos": { abrev: "At", usfm: "ACT", caps: 28 },
+  "Romanos": { abrev: "Rm", usfm: "ROM", caps: 16 },
+  "1 Coríntios": { abrev: "1Co", usfm: "1CO", caps: 16 },
+  "2 Coríntios": { abrev: "2Co", usfm: "2CO", caps: 13 },
+  "Gálatas": { abrev: "Gl", usfm: "GAL", caps: 6 },
+  "Efésios": { abrev: "Ef", usfm: "EPH", caps: 6 },
+  "Filipenses": { abrev: "Fp", usfm: "PHP", caps: 4 },
+  "Colossenses": { abrev: "Cl", usfm: "COL", caps: 4 },
+  "1 Tessalonicenses": { abrev: "1Ts", usfm: "1TH", caps: 5 },
+  "2 Tessalonicenses": { abrev: "2Ts", usfm: "2TH", caps: 3 },
+  "1 Timóteo": { abrev: "1Tm", usfm: "1TI", caps: 6 },
+  "2 Timóteo": { abrev: "2Tm", usfm: "2TI", caps: 4 },
+  "Tito": { abrev: "Tt", usfm: "TIT", caps: 3 },
+  "Filemom": { abrev: "Fm", usfm: "PHM", caps: 1 },
+  "Hebreus": { abrev: "Hb", usfm: "HEB", caps: 13 },
+  "Tiago": { abrev: "Tg", usfm: "JAS", caps: 5 },
+  "1 Pedro": { abrev: "1Pe", usfm: "1PE", caps: 5 },
+  "2 Pedro": { abrev: "2Pe", usfm: "2PE", caps: 3 },
+  "1 João": { abrev: "1Jo", usfm: "1JN", caps: 5 },
+  "2 João": { abrev: "2Jo", usfm: "2JN", caps: 1 },
+  "3 João": { abrev: "3Jo", usfm: "3JN", caps: 1 },
+  "Judas": { abrev: "Jd", usfm: "JUD", caps: 1 },
+  "Apocalipse": { abrev: "Ap", usfm: "REV", caps: 22 }
 };
 
 /* ===== VERSÍCULOS PRINCIPAIS (EMBEDDED PARA OFFLINE) ===== */
@@ -130,7 +166,8 @@ const VERSICULOS_CAMINHO = [
 let estado = {
   livroAtual: null,
   capituloAtual: 1,
-  entradaEditando: null
+  entradaEditando: null,
+  mensagemAtualIndex: null
 };
 
 /* ===== ELEMENTOS DOM ===== */
@@ -154,6 +191,8 @@ const els = {
   btnFecharModal: document.getElementById('btnFecharModal'),
   btnCancelar: document.getElementById('btnCancelar'),
   btnExcluir: document.getElementById('btnExcluir'),
+  btnEditar: document.getElementById('btnEditar'),
+  capituloTitulo: document.getElementById('capituloTitulo'),
   btnFecharVer: document.getElementById('btnFecharVer'),
   btnFecharVerFooter: document.getElementById('btnFecharVerFooter'),
   textoMensagem: document.getElementById('textoMensagem'),
@@ -174,6 +213,18 @@ function init() {
   renderMensagemDia();
   renderVersiculosCaminho();
   bindEvents();
+  // Atalhos do manifesto PWA: ?new=1 (Nova Entrada) e ?msg=1 (Mensagem do Dia)
+  const params = new URLSearchParams(location.search);
+  if (params.get('new') === '1') {
+    trocarTab('diario');
+    abrirModalEntrada();
+    return;
+  }
+  if (params.get('msg') === '1') {
+    trocarTab('mensagens');
+    renderMensagemDia(true);
+    return;
+  }
   // Verifica se veio de link direto
   const hash = location.hash.slice(1);
   if (hash && ['biblia', 'diario', 'mensagens'].includes(hash)) {
@@ -202,9 +253,12 @@ function bindEvents() {
   els.btnFecharVer.addEventListener('click', () => fecharModal(els.modalVer));
   els.btnFecharVerFooter.addEventListener('click', () => fecharModal(els.modalVer));
   els.btnExcluir.addEventListener('click', excluirEntradaAtual);
+  if (els.btnEditar) {
+    els.btnEditar.addEventListener('click', editarEntradaAtual);
+  }
 
   // Mensagens
-  els.btnNovaMensagem.addEventListener('click', renderMensagemDia);
+  els.btnNovaMensagem.addEventListener('click', () => renderMensagemDia(true));
 
   // Tema
   els.btnTheme.addEventListener('click', toggleTema);
@@ -254,6 +308,7 @@ function onLivroChange() {
     els.selectCap.value = 1;
     carregarCapitulo(livro, 1);
   } else {
+    if (els.capituloTitulo) els.capituloTitulo.textContent = 'Escolha um livro';
     els.versiculos.innerHTML = '<p class="placeholder">Escolha um livro e capítulo acima para ler a Palavra</p>';
     atualizarBotoesNav();
   }
@@ -267,26 +322,66 @@ function onCapChange() {
 }
 
 async function carregarCapitulo(livro, cap) {
-  const key = `${livro.replace(/[^a-zA-Z]/g, '')}-${cap}`;
-  const versiculos = VERSICULOS_MEMORIA[key];
+  const info = BIBLIA[livro];
+  const key = `${info.abrev}-${cap}`;
+  if (els.capituloTitulo) {
+    els.capituloTitulo.textContent = `${livro} — Capítulo ${cap}`;
+  }
 
+  // 1) Versículos embutidos (offline imediato)
+  const versiculos = VERSICULOS_MEMORIA[key];
   if (versiculos) {
     renderVersiculos(versiculos);
-  } else {
-    // Tenta buscar da API (se online)
-    try {
-      const resp = await fetch(`https://bible-api.com/${encodeURIComponent(livro)}+${cap}?translation=almeida`);
-      if (resp.ok) {
-        const data = await resp.json();
-        renderVersiculosAPI(data.verses);
+    atualizarBotoesNav();
+    return;
+  }
+
+  els.versiculos.innerHTML = '<p class="placeholder">Carregando o capítulo…</p>';
+
+  // 2) Arquivo local ACF: data/bible/acf/[abrev]/[capitulo].json
+  try {
+    const respLocal = await fetch(`data/bible/acf/${info.abrev.toLowerCase()}/${cap}.json`);
+    if (respLocal.ok) {
+      const dados = await respLocal.json();
+      if (Array.isArray(dados.verses) && dados.verses.length) {
+        renderVersiculos(dados.verses);
+        atualizarBotoesNav();
         return;
       }
-    } catch (e) {
-      console.log('Offline ou API indisponível');
     }
-    renderVersiculosFallback(livro, cap);
+  } catch (e) {
+    // Sem arquivo local: segue para a API online.
   }
+
+  // 3) API pública HelloAO (Bíblia Portuguesa Mundial, por_bsl) — fallback online
+  try {
+    const resp = await fetch(`https://bible.helloao.org/api/por_bsl/${info.usfm}/${cap}.json`);
+    if (resp.ok) {
+      const data = await resp.json();
+      const verses = extrairVersiculosHelloAO(data);
+      if (verses.length) {
+        renderVersiculosAPI(verses);
+        atualizarBotoesNav();
+        return;
+      }
+    }
+  } catch (e) {
+    console.log('Offline ou API indisponível');
+  }
+
+  renderVersiculosFallback(livro, cap);
   atualizarBotoesNav();
+}
+
+function extrairVersiculosHelloAO(data) {
+  const conteudo = data && data.chapter && Array.isArray(data.chapter.content) ? data.chapter.content : [];
+  return conteudo
+    .filter(item => item.type === 'verse')
+    .map(item => ({
+      verse: item.number,
+      text: (item.content || []).map(parte => parte.text || '').join(' ').trim()
+    }))
+    .filter(v => v.text);
 }
 
 function renderVersiculos(versiculos) {
@@ -310,8 +405,8 @@ function renderVersiculosAPI(verses) {
 function renderVersiculosFallback(livro, cap) {
   els.versiculos.innerHTML = `
     <p class="placeholder">
-      Versículos para <strong>${livro} ${cap}</strong> não estão disponíveis offline.<br>
-      Conecte-se à internet para carregar da API.
+      Versículos para <strong>${escapeHtml(livro)} ${escapeHtml(String(cap))}</strong> não estão disponíveis neste capítulo.<br>
+      Conecte-se à internet para carregar da API, ou tente outro capítulo.
     </p>
   `;
 }
@@ -431,6 +526,13 @@ function abrirModalVer(index) {
   els.modalVer.showModal();
 }
 
+function editarEntradaAtual() {
+  if (estado.entradaEditando === null) return;
+  const index = estado.entradaEditando;
+  fecharModal(els.modalVer);
+  abrirModalEntrada(index);
+}
+
 function excluirEntradaAtual() {
   if (estado.entradaEditando === null) return;
   if (!confirm('Excluir esta entrada?')) return;
@@ -444,10 +546,20 @@ function excluirEntradaAtual() {
 }
 
 /* ===== MENSAGENS ===== */
-function renderMensagemDia() {
-  // Baseado no dia do ano para ser consistente
-  const diaAno = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
-  const msg = MENSAGENS_APOIO[diaAno % MENSAGENS_APOIO.length];
+function renderMensagemDia(aleatoria = false) {
+  let indice;
+  if (aleatoria) {
+    // Botão "Outra mensagem": sorteia uma diferente da atual
+    do {
+      indice = Math.floor(Math.random() * MENSAGENS_APOIO.length);
+    } while (MENSAGENS_APOIO.length > 1 && indice === estado.mensagemAtualIndex);
+  } else {
+    // Mensagem do dia: consistente pelo dia do ano
+    const diaAno = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+    indice = diaAno % MENSAGENS_APOIO.length;
+  }
+  estado.mensagemAtualIndex = indice;
+  const msg = MENSAGENS_APOIO[indice];
   els.textoMensagem.textContent = msg.texto;
   els.refMensagem.textContent = `— ${msg.ref}`;
 }
@@ -462,15 +574,36 @@ function renderVersiculosCaminho() {
 }
 
 /* ===== TEMA ===== */
-function carregarTema() {
-  const tema = localStorage.getItem('tema') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+function aplicarTema(tema, salvar = true) {
   document.documentElement.setAttribute('data-theme', tema);
+  if (salvar) {
+    try { localStorage.setItem('tema', tema); } catch (e) { /* modo anônimo */ }
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute('content', tema === 'dark' ? '#0b1f16' : '#14532d');
+  }
+  if (els.btnTheme) {
+    const escuro = tema === 'dark';
+    els.btnTheme.setAttribute('aria-pressed', String(escuro));
+    els.btnTheme.setAttribute('aria-label', escuro ? 'Mudar para tema claro' : 'Mudar para tema escuro');
+    els.btnTheme.title = escuro ? 'Tema claro ☀️' : 'Tema escuro 🌙';
+  }
+}
+
+function carregarTema() {
+  let tema = null;
+  try { tema = localStorage.getItem('tema'); } catch (e) { tema = null; }
+  if (!tema) {
+    tema = document.documentElement.getAttribute('data-theme')
+      || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+  aplicarTema(tema, false);
 }
 
 function toggleTema() {
   const novo = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', novo);
-  localStorage.setItem('tema', novo);
+  aplicarTema(novo, true);
 }
 
 /* ===== TOAST ===== */
@@ -488,7 +621,7 @@ function showToast(msg, type = 'success') {
 
 /* ===== UTILS ===== */
 function escapeHtml(str) {
-  return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  return String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 function formatData(iso) {

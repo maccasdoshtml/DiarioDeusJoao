@@ -3,9 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1a3c2e">
+  <meta name="theme-color" content="#14532d">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="Diário Espiritual - Bíblia, Anotações e Mensagens de Fé">
   <title>Diário Espiritual</title>
+  <script>
+    // Aplica o tema salvo antes da pintura (evita flash branco)
+    try {
+      var temaSalvo = localStorage.getItem('tema');
+      if (!temaSalvo) {
+        temaSalvo = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', temaSalvo);
+    } catch (e) { /* usa o tema claro padrão */ }
+  </script>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="styles.css">
@@ -15,26 +26,36 @@
 </head>
 <body>
   <div class="app">
-    <!-- Header -->
-    <header class="header">
-      <h1>Diário Espiritual</h1>
-      <button class="btn-theme" id="btnTheme" aria-label="Alternar tema">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
-      </button>
-    </header>
+    <!-- Topo fixo: marca + navegação -->
+    <div class="topbar">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">📖</span>
+          <div class="brand-text">
+            <h1>Diário Espiritual</h1>
+            <p>Bíblia · Diário · Mensagens de fé</p>
+          </div>
+        </div>
+        <button class="btn-theme" id="btnTheme" aria-label="Mudar para tema escuro" aria-pressed="false" title="Tema escuro 🌙">
+          <span class="icon-sun" aria-hidden="true">☀️</span>
+          <span class="icon-moon" aria-hidden="true">🌙</span>
+        </button>
+      </header>
 
-    <!-- Navegação por abas -->
-    <nav class="tabs" role="tablist">
-      <button class="tab active" role="tab" data-tab="biblia" aria-selected="true">📖 Bíblia</button>
-      <button class="tab" role="tab" data-tab="diario" aria-selected="false">📝 Diário</button>
-      <button class="tab" role="tab" data-tab="mensagens" aria-selected="false">💚 Mensagens</button>
-    </nav>
+      <!-- Navegação por abas -->
+      <nav class="tabs" role="tablist" aria-label="Seções do app">
+        <button class="tab active" role="tab" data-tab="biblia" aria-selected="true">📖 Bíblia</button>
+        <button class="tab" role="tab" data-tab="diario" aria-selected="false">📝 Diário</button>
+        <button class="tab" role="tab" data-tab="mensagens" aria-selected="false">💚 Mensagens</button>
+      </nav>
+    </div>
 
     <!-- Conteúdo das abas -->
     <main class="main">
       <!-- ABA BÍBLIA -->
       <section class="tab-panel active" id="tab-biblia" role="tabpanel">
+        <h2 class="section-title" id="capituloTitulo">Escolha um livro</h2>
+        <p class="section-hint">Leia offline os capítulos salvos ou online qualquer capítulo.</p>
         <div class="bible-controls">
           <select id="selectLivro" aria-label="Escolher livro">
             <option value="">Selecione um livro</option>
@@ -77,6 +98,10 @@
         </div>
       </section>
     </main>
+
+    <footer class="app-footer">
+      <p>“Entrega o teu caminho ao Senhor; confia nele, e o mais ele fará.” — Salmo 37:5</p>
+    </footer>
   </div>
 
   <!-- Modal Nova Entrada -->
@@ -87,15 +112,15 @@
         <button type="button" class="btn-close" id="btnFecharModal">✕</button>
       </header>
       <div class="form-group">
-        <label>Título</label>
+        <label for="inputTitulo">Título</label>
         <input type="text" id="inputTitulo" placeholder="Ex: Gratidão do dia, Oração, Reflexão..." required>
       </div>
       <div class="form-group">
-        <label>Texto</label>
+        <label for="inputTexto">Texto</label>
         <textarea id="inputTexto" rows="6" placeholder="Escreva seu pensamento, oração, gratidão..." required></textarea>
       </div>
       <div class="form-group">
-        <label>Versículo (opcional)</label>
+        <label for="inputVersiculo">Versículo (opcional)</label>
         <input type="text" id="inputVersiculo" placeholder="Ex: Salmo 23:1">
       </div>
       <footer>
@@ -117,7 +142,8 @@
       <div class="ver-texto" id="verTexto"></div>
       <footer>
         <button type="button" class="btn-danger" id="btnExcluir">🗑️ Excluir</button>
-        <button type="button" class="btn-close" id="btnFecharVerFooter">Fechar</button>
+        <button type="button" class="btn-edit" id="btnEditar">✏️ Editar</button>
+        <button type="button" class="btn-close-text" id="btnFecharVerFooter">Fechar</button>
       </footer>
     </div>
   </dialog>

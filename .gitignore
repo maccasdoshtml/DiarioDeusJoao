@@ -1,5 +1,4 @@
-# Pasta de dados da Bíblia (muito grande para repo)
-data/
+# data/bible/acf/: capítulos locais (ACF) usados offline — versionados (são pequenos)
 
 # Arquivos de sistema
 .DS_Store

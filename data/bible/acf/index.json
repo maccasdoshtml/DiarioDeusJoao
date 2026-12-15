@@ -1,0 +1,32 @@
+{
+  "translation": "acf",
+  "name": "Almeida Corrigida Fiel",
+  "short": "ACF",
+  "language": "pt",
+  "books": [
+    { "id": "sl", "name": "Salmos", "chapters": 150, "testament": "OT", "group": "poeticos" },
+    { "id": "pv", "name": "Provérbios", "chapters": 31, "testament": "OT", "group": "poeticos" },
+    { "id": "jo", "name": "João", "chapters": 21, "testament": "NT", "group": "evangelhos" },
+    { "id": "rm", "name": "Romanos", "chapters": 16, "testament": "NT", "group": "paulinas" },
+    { "id": "mt", "name": "Mateus", "chapters": 28, "testament": "NT", "group": "evangelhos" },
+    { "id": "fp", "name": "Filipenses", "chapters": 4, "testament": "NT", "group": "paulinas" },
+    { "id": "is", "name": "Isaías", "chapters": 66, "testament": "OT", "group": "profetas_maiores" },
+    { "id": "jr", "name": "Jeremias", "chapters": 52, "testament": "OT", "group": "profetas_maiores" },
+    { "id": "ec", "name": "Eclesiastes", "chapters": 12, "testament": "OT", "group": "poeticos" },
+    { "id": "ct", "name": "Cânticos", "chapters": 8, "testament": "OT", "group": "poeticos" },
+    { "id": "1co", "name": "1 Coríntios", "chapters": 16, "testament": "NT", "group": "paulinas" },
+    { "id": "2co", "name": "2 Coríntios", "chapters": 13, "testament": "NT", "group": "paulinas" },
+    { "id": "gl", "name": "Gálatas", "chapters": 6, "testament": "NT", "group": "paulinas" },
+    { "id": "ef", "name": "Efésios", "chapters": 6, "testament": "NT", "group": "paulinas" },
+    { "id": "cl", "name": "Colossenses", "chapters": 4, "testament": "NT", "group": "paulinas" },
+    { "id": "1ts", "name": "1 Tessalonicenses", "chapters": 5, "testament": "NT", "group": "paulinas" },
+    { "id": "2ts", "name": "2 Tessalonicenses", "chapters": 3, "testament": "NT", "group": "paulinas" },
+    { "id": "hb", "name": "Hebreus", "chapters": 13, "testament": "NT", "group": "gerais" },
+    { "id": "tg", "name": "Tiago", "chapters": 5, "testament": "NT", "group": "gerais" },
+    { "id": "1pe", "name": "1 Pedro", "chapters": 5, "testament": "NT", "group": "gerais" },
+    { "id": "2pe", "name": "2 Pedro", "chapters": 3, "testament": "NT", "group": "gerais" },
+    { "id": "1jo", "name": "1 João", "chapters": 5, "testament": "NT", "group": "gerais" },
+    { "id": "ap", "name": "Apocalipse", "chapters": 22, "testament": "NT", "group": "apocalipse" }
+  ],
+  "note": "Livros disponíveis offline. Para adicionar mais, crie arquivos em data/bible/acf/[livro]/[capitulo].json"
+}

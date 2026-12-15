@@ -1,4 +1,4 @@
-const CACHE = 'diario-espiritual-v2';
+const CACHE = 'diario-espiritual-v3';
 const ASSETS = [
   './',
   './index.html',
