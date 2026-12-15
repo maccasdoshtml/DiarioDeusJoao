@@ -373,13 +373,22 @@ async function carregarCapitulo(livro, cap) {
   atualizarBotoesNav();
 }
 
+function textoDaParte(parte) {
+  // A HelloAO mistura formatos por livro/versículo:
+  // "texto puro" | { text: "..." } | { noteId } | { lineBreak } (sem texto)
+  if (typeof parte === 'string') return parte;
+  if (parte && typeof parte.text === 'string') return parte.text;
+  if (parte && Array.isArray(parte.content)) return parte.content.map(textoDaParte).join(' ');
+  return '';
+}
+
 function extrairVersiculosHelloAO(data) {
   const conteudo = data && data.chapter && Array.isArray(data.chapter.content) ? data.chapter.content : [];
   return conteudo
     .filter(item => item.type === 'verse')
     .map(item => ({
       verse: item.number,
-      text: (item.content || []).map(parte => parte.text || '').join(' ').trim()
+      text: (item.content || []).map(textoDaParte).join(' ').replace(/\s+/g, ' ').trim()
     }))
     .filter(v => v.text);
 }
